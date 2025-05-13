@@ -10,12 +10,7 @@
       "username": "kitcar",
       "userUid": "1000",
       "userGid": "1000"
-    },
-    "ghcr.io/tadachs/devcontainer-features/neovim:latest": {},
-    "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
-      "packages":  "stow,tmux,ripgrep,python3-venv,python3-virtualenv"
-    },
-    "ghcr.io/devcontainers/features/node:1": {}  // for stuff like copilot, lsp
+    }
   },
   "workspaceFolder": "/home/kitcar/ws",
   "workspaceMount": "source=${localWorkspaceFolder},target=/home/kitcar/ws,type=bind",
@@ -29,13 +24,7 @@
     "-e",
     "TERM=${env:TERM}",
     "-e",
-    "SHELL=${env:SHELL}",
-    "-v",
-    "${env:SSH_AUTH_SOCK}:/tmp/ssh-agent.socket",
-    "-e",
-    "SSH_AUTH_SOCK=/tmp/ssh-agent.socket",
-    "--runtime=nvidia",
-    "--gpus=all"
+    "SHELL=${env:SHELL}"
   ],
   "mounts": [
     {
@@ -58,8 +47,9 @@
     }
   ],
   "postCreateCommand": {
-    "rosdep": "sudo apt update && rosdep update && rosdep install --from-paths src --ignore-src -y",
-    "video-group": "sudo usermod -aG video kitcar",
-    "node-install": ". ${NVM_DIR}/nvm.sh && nvm install --lts",
+    "apt_update": "sudo apt update",
+    "rosdep":     "rosdep update && rosdep install --from-paths ~/ws/src --ignore-src -y",
+    "usermod":    "sudo usermod -aG video kitcar",
+    "zshrc":      "echo 'eval \"$(register-python-argcomplete3 ros2)\"\neval \"$(register-python-argcomplete3 colcon)\"\nsource ~/ws/install/setup.zsh\nsource /opt/ros/humble/setup.zsh' >> ~/.zshrc"
   }
 }
