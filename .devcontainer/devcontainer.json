@@ -1,13 +1,13 @@
 {
   "name": "ros",
   "privileged": true,
-  "remoteUser": "kitcar",
-  "image": "osrf/ros:humble-desktop-full",
+  "remoteUser": "ubuntu",
+  "image": "osrf/ros:rolling-desktop-full",
   "features": {
     "ghcr.io/devcontainers/features/common-utils:1": {
       "version": "latest",
       "configureZshAsDefaultShell": true,
-      "username": "kitcar",
+      "username": "ubuntu",
       "userUid": "1000",
       "userGid": "1000"
     },
@@ -15,8 +15,8 @@
       "packages":  "stow,tmux,ripgrep,python3-venv,python3-virtualenv"
     },
   },
-  "workspaceFolder": "/home/kitcar/ws",
-  "workspaceMount": "source=${localWorkspaceFolder},target=/home/kitcar/ws,type=bind",
+  "workspaceFolder": "/home/ubuntu/ws",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/ubuntu/ws,type=bind",
   "containerEnv": {
     "ROS_LOCALHOST_ONLY": "1"
   },
@@ -47,6 +47,6 @@
   ],
   "postCreateCommand": {
     "rosdep": "sudo apt update && rosdep update && rosdep install --from-paths src --ignore-src -y",
-    "video-group": "sudo usermod -aG video kitcar",
+    "video-group": "sudo usermod -aG video ubuntu",
   }
 }

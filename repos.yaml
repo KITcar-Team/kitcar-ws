@@ -15,10 +15,10 @@ repositories:
     type: git
     url: git@git.kitcar-team.de:kitcar/kitcar-ros.git
     version: ros2_master
-  src/trajectory_visualization:
+  src/external/trajectory_visualization:
     type: git
     url: https://github.com/AlexanderHauf/trajectory_visualization.git
-    version: humble
+    version: rolling
   src/kitcar-debugger:
     type: git
     url: git@git.kitcar-team.de:kitcar/kitcar-debugger.git
