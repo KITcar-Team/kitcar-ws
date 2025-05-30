@@ -46,7 +46,7 @@
     }
   ],
   "postCreateCommand": {
-    "rosdep": "sudo apt update && rosdep update && rosdep install --from-paths src --ignore-src -y",
+    "rosdep": "sudo apt update && rosdep update && rosdep install --from-paths src --ignore-src -y && sudo apt install python3-pip -y && python3 -m venv /home/ubuntu/colcon_venv && . /home/ubuntu/colcon_venv/bin/activate && pip install colcon-core colcon-lint numpy typing_extensions lark",
     "video-group": "sudo usermod -aG video ubuntu",
   }
 }
