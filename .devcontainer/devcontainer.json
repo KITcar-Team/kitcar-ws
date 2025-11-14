@@ -12,8 +12,8 @@
       "userGid": "1000"
     },
     "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
-      "packages":  "stow,tmux,ripgrep,python3-venv,python3-virtualenv"
-    },
+      "packages": "stow,tmux,ripgrep,python3-venv,python3-virtualenv"
+    }
   },
   "workspaceFolder": "/home/kitcar/ws",
   "workspaceMount": "source=${localWorkspaceFolder},target=/home/kitcar/ws,type=bind",
@@ -21,32 +21,13 @@
     "ROS_LOCALHOST_ONLY": "1"
   },
   "runArgs": [
-    "--net=host",
-    "-e",
-    "DISPLAY=${env:DISPLAY}",
-  ],
-  "mounts": [
-    {
-      "source": "/tmp/.X11-unix",
-      "target": "/tmp/.X11-unix",
-      "type": "bind",
-      "consistency": "cached"
-    },
-    {
-      "source": "/dev/dri",
-      "target": "/dev/dri",
-      "type": "bind",
-      "consistency": "cached"
-    },
-    {
-      "source": "/dev/shm",
-      "target": "/dev/shm",
-      "type": "bind",
-      "consistency": "cached"
-    }
-  ],
+  "--net=host"
+],
+"mounts": [
+  "source=/dev/shm,target=/dev/shm,type=bind,consistency=cached"
+],
   "postCreateCommand": {
-    "rosdep": "sudo apt update && rosdep update && rosdep install --from-paths src --ignore-src -y",
-    "video-group": "sudo usermod -aG video kitcar",
+    "rosdep": "sudo apt update && rosdep update && rosdep install --from-paths src --ignore-src -y --skip-keys=\"OpenCV ament_python\" || true",
+    "video-group": "sudo usermod -aG video kitcar"
   }
 }
