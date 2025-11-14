@@ -3,6 +3,11 @@
   "privileged": true,
   "remoteUser": "kitcar",
   "image": "osrf/ros:humble-desktop-full",
+  "build": {
+    "options": {
+      "pull": true
+    }
+  },
   "features": {
     "ghcr.io/devcontainers/features/common-utils:1": {
       "version": "latest",
@@ -12,7 +17,7 @@
       "userGid": "1000"
     },
     "ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
-      "packages":  "stow,tmux,ripgrep,python3-venv,python3-virtualenv"
+      "packages": "stow,tmux,ripgrep,python3-venv,python3-virtualenv"
     },
   },
   "workspaceFolder": "/home/kitcar/ws",
@@ -21,23 +26,9 @@
     "ROS_LOCALHOST_ONLY": "1"
   },
   "runArgs": [
-    "--net=host",
-    "-e",
-    "DISPLAY=${env:DISPLAY}",
+    "--net=host"
   ],
   "mounts": [
-    {
-      "source": "/tmp/.X11-unix",
-      "target": "/tmp/.X11-unix",
-      "type": "bind",
-      "consistency": "cached"
-    },
-    {
-      "source": "/dev/dri",
-      "target": "/dev/dri",
-      "type": "bind",
-      "consistency": "cached"
-    },
     {
       "source": "/dev/shm",
       "target": "/dev/shm",
@@ -46,6 +37,8 @@
     }
   ],
   "postCreateCommand": {
+    "vcs-import": "vcs import < repos.yaml",
+    "zshrc": "echo 'source /opt/ros/humble/setup.zsh\nsource /home/kitcar/ws/install/setup.zsh' >> ~/.zshrc",
     "rosdep": "sudo apt update && rosdep update && rosdep install --from-paths src --ignore-src -y",
     "video-group": "sudo usermod -aG video kitcar",
   }
