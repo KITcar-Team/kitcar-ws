@@ -1,3 +1,6 @@
+> [!CAUTION]
+> USE REPO AT https://git.kitcar-team.de/kitcar/kitcar-ws INSTEAD
+
 # **kitcar-ws**
 
 `kitcar-ws` is the **workspace repository** for our ROS projects.  
